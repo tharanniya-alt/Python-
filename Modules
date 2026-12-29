@@ -1,0 +1,135 @@
+FILE 1:
+
+expenses = []
+categories = ("Food", "Travel", "Shopping",
+              "Education", "Entertainment", "Others")
+
+budget = {"Monthly Budget": 10000}
+def add_expense(name, category, amount):
+
+    expense = {
+        "Name": name,
+        "Category": category,
+        "Amount": amount
+    }
+    expenses.append(expense)
+
+    print("Expense added successfully!")
+def view_expenses():
+    if len(expenses) == 0:
+        print("No expenses recorded.")
+        else:
+        print("\n===== EXPENSE DETAILS =====")
+        for expense in expenses:
+            print("Name:", expense["Name"])
+            print("Category:", expense["Category"])
+            print("Amount: Rs.", expense["Amount"])
+            print("------------------------")
+def search_category(category):
+    found = False
+    for expense in expenses:
+        if expense["Category"].lower() == category.lower():
+            print("Name:", expense["Name"])
+            print("Amount: Rs.", expense["Amount"])
+
+            found = True
+
+    if not found:
+        print("No expenses found in this category.")
+
+def total_expenses():
+
+    total = 0
+
+    for expense in expenses:
+        total += expense["Amount"]
+
+    print("Total Expenses: Rs.", total)
+
+def highest_expense():
+
+    if len(expenses) == 0:
+        print("No expenses recorded.")
+
+    else:
+        highest = max(expenses, key=lambda x: x["Amount"])
+
+        print("Highest Expense:", highest["Name"])
+        print("Category:", highest["Category"])
+        print("Amount: Rs.", highest["Amount"])
+
+def remaining_budget():
+
+    total = sum(expense["Amount"] for expense in expenses)
+
+    remaining = budget["Monthly Budget"] - total
+
+    print("Monthly Budget: Rs.", budget["Monthly Budget"])
+    print("Total Expenses: Rs.", total)
+    print("Remaining Budget: Rs.", remaining)
+
+FILE 2:
+
+import expense_module
+print("===== SMART PERSONAL EXPENSE TRACKER =====")
+while True:
+    print("\n1. Add Expense")
+    print("2. View All Expenses")
+    print("3. Search Expense by Category")
+    print("4. Calculate Total Expenses")
+    print("5. Find Highest Expense")
+    print("6. View Remaining Budget")
+    print("7. View Expense Categories")
+    print("8. Exit")
+    choice = int(input("\nEnter your choice: "))
+    if choice == 1:
+        name = input("Enter Expense Name: ")
+        print("Available Categories:",
+              expense_module.categories)
+        category = input("Enter Category: ")
+
+        if category not in expense_module.categories:
+            print("Invalid Category!")
+
+        else:
+            amount = float(input("Enter Amount: Rs. "))
+
+            if amount > 0:
+                expense_module.add_expense(
+                    name, category, amount
+                )
+            else:
+                print("Enter a valid amount.")
+                elif choice == 2:
+                    expense_module.view_expenses()
+                    elif choice == 3:
+                        category = input("Enter Category to Search: ")
+                        expense_module.search_category(category)
+                        elif choice == 4:
+
+        expense_module.total_expenses()
+
+    elif choice == 5:
+
+        expense_module.highest_expense()
+
+    elif choice == 6:
+
+        expense_module.remaining_budget()
+
+    elif choice == 7:
+
+        print("\n===== EXPENSE CATEGORIES =====")
+
+        for category in expense_module.categories:
+            print(category)
+
+    elif choice == 8:
+
+        print("Thank you for using Smart Personal Expense Tracker!")
+        break
+
+    else:
+
+        print("Invalid Choice! Please try again.")
+        
